@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSAE Front-Wing Mount, Henry Marsom</title>
+<meta name="description" content="Henry Marsom, mechanical engineering projects.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preload" href="../assets/fonts/archivo-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="../index.html">Henry Marsom</a>
+  <nav><a href="../index.html">Projects</a><a href="../about.html">About me</a></nav>
+  <button class="switch" type="button" aria-label="Dark mode" aria-pressed="false"><span class="track"><span class="knob"></span></span><span class="lbl">Light</span></button>
+</header>
+<main id="main">
+<div class="p-hero"><div class="well"><img src="../images/wing-mount/hero.jpg" alt="FSAE Front-Wing Mount" data-ph="images/wing-mount/hero.jpg" loading="lazy"></div></div>
+<div class="p-title">
+  <h1>FSAE Front-Wing Mount</h1>
+  <p class="dek"><span class="todo">One sentence: what it is and what you did.</span></p>
+</div>
+<dl class="titleblock"><div><dt>Role</dt><dd>[Your role]</dd></div><div><dt>Vehicle</dt><dd>Formula SAE car</dd></div><div><dt>Date</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>SolidWorks, SolidWorks Simulation, Onshape</dd></div></dl>
+<div class="p-body">
+  <nav class="p-nav" aria-label="Sections"><ol><li><a href="#overview">Overview</a></li><li><a href="#loads">Load cases</a></li><li><a href="#topology">Topology optimization</a></li><li><a href="#fea">FEA</a></li><li><a href="#validation">Checking the model</a></li><li><a href="#lateral">Out-of-plane stiffness</a></li><li><a href="#cable">Cable brace</a></li><li><a href="#calcs">Hand calculations</a></li></ol></nav>
+  <article class="p-main"><section id="overview"><h2>Overview</h2><p><span class="todo">What the mount does, the loads it sees, and the outcome.</span></p><table class="specs"><tr><th>Design</th><td>Vertical plate, double-shear tabs</td></tr><tr><th>Target</th><td>Factor of safety 1.5 to 1.8</td></tr><tr><th>Plate</th><td>2.0 mm to 1.5 mm, [alloy]</td></tr><tr><th>Lateral load</th><td>About 63 N per side</td></tr><tr><th>Bracing</th><td>Steel cable X-brace</td></tr></table></section><section id="loads"><h2>Load cases</h2><p><span class="todo">Downforce, drag and the cornering case. Show the 4 kg, 1.6 g, 2× dynamic calculation.</span></p><div class="eq">$$F_{lat} = m\,a = 4 \times 1.6 \times 9.81 \approx 62.8\ \text{N}$$</div></section><section id="topology"><h2>Topology optimization</h2><p><span class="todo">Setup, result, and how you turned it into real geometry.</span></p><div class="pair"><figure><div class="well"><img src="../images/wing-mount/topology.jpg" alt="Optimization result." data-ph="images/wing-mount/topology.jpg" loading="lazy"></div><figcaption><b>Fig. 1</b>Optimization result.</figcaption></figure><figure><div class="well"><img src="../images/wing-mount/rebuilt.jpg" alt="Rebuilt part." data-ph="images/wing-mount/rebuilt.jpg" loading="lazy"></div><figcaption><b>Fig. 2</b>Rebuilt part.</figcaption></figure></div></section><section id="fea"><h2>FEA</h2><p><span class="todo">Thickness iterations and the factor of safety at each step.</span></p><figure class="wide"><div class="well"><img src="../images/wing-mount/fea.jpg" alt="Stress plot." data-ph="images/wing-mount/fea.jpg" loading="lazy"></div><figcaption><b>Fig. 3</b>Stress plot.</figcaption></figure></section><section id="validation"><h2>Checking the model</h2><p><span class="todo">The bad results you caught (suppressed load, under-constrained model, fixed holes, singularities) and how you fixed each.</span></p></section><section id="lateral"><h2>Out-of-plane stiffness</h2><p><span class="todo">Why the flat plate failed the lateral case.</span></p><div class="eq">$$\frac{I_{in}}{I_{out}} = \left(\frac{b}{t}\right)^2$$</div></section><section id="cable"><h2>Cable brace</h2><p><span class="todo">Why cable, why an X, slack and pre-tension, and the fitting ratings.</span></p><figure><div class="well"><img src="../images/wing-mount/cable.jpg" alt="Cable X-brace." data-ph="images/wing-mount/cable.jpg" loading="lazy"></div><figcaption><b>Fig. 4</b>Cable X-brace.</figcaption></figure></section><section id="calcs"><h2>Hand calculations</h2><p><span class="todo">Cable tension, pin shear, bearing and tear-out, with your numbers.</span></p><div class="eq">$$T = \frac{F}{\cos\alpha} \qquad \tau_{pin} = \frac{F}{2A} \qquad \sigma_{br} = \frac{F}{d\,t}$$</div></section></article>
+</div>
+<nav class="p-next" aria-label="More projects">
+  <a href="bloom.html"><small>Previous</small><span>Project Bloom</span></a>
+  <a class="r" href="baymax.html"><small>Next</small><span>BAY-MAX</span></a>
+</nav>
+</main>
+<footer class="foot"><span>Henry Marsom, UC Berkeley mechanical engineering</span><a href="mailto:charleshenrymarsom@gmail.com">charleshenrymarsom@gmail.com</a></footer>
+</body>
+</html>

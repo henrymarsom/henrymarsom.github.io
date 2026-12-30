@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCal, Henry Marsom</title>
+<meta name="description" content="Henry Marsom, mechanical engineering projects.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preload" href="../assets/fonts/archivo-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="../index.html">Henry Marsom</a>
+  <nav><a href="../index.html">Projects</a><a href="../about.html">About me</a></nav>
+  <button class="switch" type="button" aria-label="Dark mode" aria-pressed="false"><span class="track"><span class="knob"></span></span><span class="lbl">Light</span></button>
+</header>
+<main id="main">
+<div class="p-hero"><div class="well"><img src="../images/opencal/hero.jpg" alt="OpenCal" data-ph="images/opencal/hero.jpg" loading="lazy"></div></div>
+<div class="p-title">
+  <h1>OpenCal</h1>
+  <p class="dek"><span class="todo">One sentence: what it is and what you did.</span></p>
+</div>
+<dl class="titleblock"><div><dt>Role</dt><dd>Mechanical design researcher</dd></div><div><dt>Lab</dt><dd>Prof. Hayden Taylor, UC Berkeley</dd></div><div><dt>Dates</dt><dd>Oct 2025 to present</dd></div><div><dt>Tools</dt><dd>[CAD, machines, measurement]</dd></div></dl>
+<div class="p-body">
+  <nav class="p-nav" aria-label="Sections"><ol><li><a href="#overview">Overview</a></li><li><a href="#problem">The wobble</a></li><li><a href="#constraint">Constraint analysis</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#measurement">Measuring runout</a></li><li><a href="#centrifuge">Post-processing centrifuge</a></li><li><a href="#hinges">Door hinges</a></li></ol></nav>
+  <article class="p-main"><section id="overview"><h2>Overview</h2><p><span class="todo">What computed axial lithography is, why wobble ruins prints, and what you changed.</span></p><table class="specs"><tr><th>Runout</th><td>About 200 µm in V1, about 20 µm in V2</td></tr><tr><th>Vial sizes</th><td>2</td></tr><tr><th>Centrifuge</th><td>Planetary, 24-tooth sun, 24-tooth planets, 72-tooth ring, 4:1</td></tr></table></section><section id="problem"><h2>The wobble</h2><p><span class="todo">How V1 held the vial and what the wobble did to prints.</span></p><figure><div class="well"><img src="../images/opencal/v1.jpg" alt="V1 vial support." data-ph="images/opencal/v1.jpg" loading="lazy"></div><figcaption><b>Fig. 1</b>V1 vial support.</figcaption></figure></section><section id="constraint"><h2>Constraint analysis</h2><p><span class="todo">Which degrees of freedom were constrained in V1 and V2, and why one radial support plane can&#x27;t stop tilt.</span></p><div class="eq">$$\theta_{tilt} \approx \frac{c_{radial}}{s}$$</div></section><section id="iterations"><h2>Iterations</h2><p><span class="todo">Each version you built, what it fixed, and what it didn&#x27;t.</span></p><div class="pair"><figure><div class="well"><img src="../images/opencal/top.jpg" alt="Top bearings." data-ph="images/opencal/top.jpg" loading="lazy"></div><figcaption><b>Fig. 2</b>Top bearings.</figcaption></figure><figure><div class="well"><img src="../images/opencal/bottom.jpg" alt="Bottom bearings." data-ph="images/opencal/bottom.jpg" loading="lazy"></div><figcaption><b>Fig. 3</b>Bottom bearings.</figcaption></figure></div></section><section id="measurement"><h2>Measuring runout</h2><p><span class="todo">How you measured 200 and 20 µm: indicator, heights, rotations.</span></p><figure><div class="well"><img src="../images/opencal/runout.jpg" alt="Runout measurement." data-ph="images/opencal/runout.jpg" loading="lazy"></div><figcaption><b>Fig. 4</b>Runout measurement.</figcaption></figure></section><section id="centrifuge"><h2>Post-processing centrifuge</h2><p><span class="todo">What it does, the gear stage, what drives it, and the spin speed at the part.</span></p><div class="eq">$$\frac{\omega_{sun}}{\omega_{carrier}} = 1 + \frac{Z_{ring}}{Z_{sun}} = 1 + \frac{72}{24} = 4$$</div><figure><div class="well"><img src="../images/opencal/centrifuge.jpg" alt="Planetary stage." data-ph="images/opencal/centrifuge.jpg" loading="lazy"></div><figcaption><b>Fig. 5</b>Planetary stage.</figcaption></figure></section><section id="hinges"><h2>Door hinges</h2><p><span class="todo">What drove the hinge design.</span></p></section></article>
+</div>
+<nav class="p-next" aria-label="More projects">
+  <a href="qubesat.html"><small>Previous</small><span>QubeSat</span></a>
+  <a class="r" href="bloom.html"><small>Next</small><span>Project Bloom</span></a>
+</nav>
+</main>
+<footer class="foot"><span>Henry Marsom, UC Berkeley mechanical engineering</span><a href="mailto:charleshenrymarsom@gmail.com">charleshenrymarsom@gmail.com</a></footer>
+</body>
+</html>

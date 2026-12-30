@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QubeSat, Henry Marsom</title>
+<meta name="description" content="Henry Marsom, mechanical engineering projects.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preload" href="../assets/fonts/archivo-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="../index.html">Henry Marsom</a>
+  <nav><a href="../index.html">Projects</a><a href="../about.html">About me</a></nav>
+  <button class="switch" type="button" aria-label="Dark mode" aria-pressed="false"><span class="track"><span class="knob"></span></span><span class="lbl">Light</span></button>
+</header>
+<main id="main">
+<div class="p-hero"><div class="well"><img src="../images/qubesat/hero.jpg" alt="QubeSat" data-ph="images/qubesat/hero.jpg" loading="lazy"></div></div>
+<div class="p-title">
+  <h1>QubeSat</h1>
+  <p class="dek"><span class="todo">One sentence: what it is and what you did.</span></p>
+</div>
+<dl class="titleblock"><div><dt>Role</dt><dd>CubeSat project manager</dd></div><div><dt>Team</dt><dd>Space Technologies at Cal, 15 engineers</dd></div><div><dt>Dates</dt><dd>Aug 2025 to present</dd></div><div><dt>Tools</dt><dd>Fablight laser cutter, shaker table, vacuum chamber</dd></div></dl>
+<div class="p-body">
+  <nav class="p-nav" aria-label="Sections"><ol><li><a href="#overview">Overview</a></li><li><a href="#role">Managing the build</a></li><li><a href="#structure">Structure</a></li><li><a href="#battery">Battery qualification</a></li><li><a href="#inhibits">Inhibits</a></li><li><a href="#thermal">Thermal</a></li><li><a href="#power">Power</a></li><li><a href="#antenna">Antenna and link</a></li><li><a href="#integration">Integration</a></li></ol></nav>
+  <article class="p-main"><section id="overview"><h2>Overview</h2><p><span class="todo">What the satellite is, what it carries, how it gets to orbit, and your role.</span></p><table class="specs"><tr><th>Form factor</th><td>2U, 100 × 100 × 227 mm</td></tr><tr><th>Mass</th><td>2.3 kg</td></tr><tr><th>Payload</th><td>Diamond-based quantum gyroscope</td></tr><tr><th>Avionics</th><td>PyCubed, RFM98PW radio</td></tr><tr><th>Battery</th><td>2s3p LG MJ1 Li-ion</td></tr><tr><th>Launch</th><td>ISS deployment via NASA CSLI and Nanoracks, Aug 2027</td></tr></table></section><section id="role"><h2>Managing the build</h2><p><span class="todo">One decision or problem you handled as project manager, and what happened.</span></p></section><section id="structure"><h2>Structure</h2><p><span class="todo">Plates, brackets, fasteners and the load path into the rails. How heavy boards are mounted.</span></p><div class="pair"><figure><div class="well"><img src="../images/qubesat/plates.jpg" alt="Laser-cut plates." data-ph="images/qubesat/plates.jpg" loading="lazy"></div><figcaption><b>Fig. 1</b>Laser-cut plates.</figcaption></figure><figure><div class="well"><img src="../images/qubesat/stack.jpg" alt="Stack layout." data-ph="images/qubesat/stack.jpg" loading="lazy"></div><figcaption><b>Fig. 2</b>Stack layout.</figcaption></figure></div></section><section id="battery"><h2>Battery qualification</h2><p><span class="todo">The requirement, your test setup, and the before and after numbers. Why mass and voltage are the pass criteria.</span></p><table class="specs"><tr><th>Random vibration</th><td>9.65 Grms</td></tr><tr><th>Vacuum</th><td>0.1 psia for 6 h</td></tr><tr><th>Pass criteria</th><td>Voltage and mass within 0.1%, capacity within 5%</td></tr></table><div class="pair"><figure><div class="well"><img src="../images/qubesat/shaker.jpg" alt="On the shaker." data-ph="images/qubesat/shaker.jpg" loading="lazy"></div><figcaption><b>Fig. 3</b>On the shaker.</figcaption></figure><figure><div class="well"><img src="../images/qubesat/vacuum.jpg" alt="Vacuum chamber." data-ph="images/qubesat/vacuum.jpg" loading="lazy"></div><figcaption><b>Fig. 4</b>Vacuum chamber.</figcaption></figure></div></section><section id="inhibits"><h2>Inhibits</h2><p><span class="todo">The three deployment switches and the 30-minute wait.</span></p></section><section id="thermal"><h2>Thermal</h2><p><span class="todo">Battery heaters, RTDs and the control thresholds.</span></p></section><section id="power"><h2>Power</h2><p><span class="todo">Solar array, parallel wiring per face, and the energy budget.</span></p></section><section id="antenna"><h2>Antenna and link</h2><p><span class="todo">Dipole length, burn-wire deployment, how you tuned it, and the link margin.</span></p><div class="eq">$$L = \frac{\lambda}{2} = \frac{c}{2f}$$</div><figure><div class="well"><img src="../images/qubesat/dipole.jpg" alt="Dipole after deployment." data-ph="images/qubesat/dipole.jpg" loading="lazy"></div><figcaption><b>Fig. 5</b>Dipole after deployment.</figcaption></figure></section><section id="integration"><h2>Integration</h2><p><span class="todo">Harness, problems you solved, and what&#x27;s next before launch.</span></p><figure class="wide"><div class="well"><img src="../images/qubesat/integrated.jpg" alt="Integrated stack." data-ph="images/qubesat/integrated.jpg" loading="lazy"></div><figcaption><b>Fig. 6</b>Integrated stack.</figcaption></figure></section></article>
+</div>
+<nav class="p-next" aria-label="More projects">
+  <a href="j3d.html"><small>Previous</small><span>Project J3D: Wearable Gripper</span></a>
+  <a class="r" href="opencal.html"><small>Next</small><span>OpenCal</span></a>
+</nav>
+</main>
+<footer class="foot"><span>Henry Marsom, UC Berkeley mechanical engineering</span><a href="mailto:charleshenrymarsom@gmail.com">charleshenrymarsom@gmail.com</a></footer>
+</body>
+</html>

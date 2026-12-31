@@ -320,8 +320,8 @@ figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
 /* project pages: drawings, diagrams and data tables */
 figure .well img[src$=".png"], .p-hero .well img[src$=".png"] { object-fit: contain; }
 .p-hero .well img[src$="lineart.png"] { padding: 3% 4%; box-sizing: border-box; }
-figure .well img[src*="lineart"] { padding: 4%; box-sizing: border-box; }
-[data-theme="dark"] img[src*="lineart"] { filter: invert(1); }
+figure .well img[src*="lineart"], figure .well img[src*="drawers-open"] { padding: 4%; box-sizing: border-box; }
+[data-theme="dark"] img[src*="lineart"], [data-theme="dark"] img[src*="drawers-open"], [data-theme="dark"] img[src*="callouts.png"] { filter: invert(1); }
 figure .well.svg { aspect-ratio: auto; padding: 18px 16px; color: var(--ink); }
 figure .well.svg svg { display: block; width: 100%; height: auto; }
 figure.tbl { margin: 22px 0 26px; }
@@ -362,4 +362,80 @@ figure.natural .well img { height: auto; }
 figure.natural { max-width: 560px; }
 .stats { display: flex; flex-wrap: wrap; column-gap: 64px; row-gap: 18px; width: fit-content; max-width: 100%; }
 .stats div { padding-right: 0; }
+/* drawing gallery: one sheet at a time, scroll or use the arrows */
+figure.gallery { margin: 26px 0; }
+.g-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--rule); border-radius: 10px; background: #fff; scrollbar-width: thin; }
+.g-item { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; padding: 14px; box-sizing: border-box; text-decoration: none; color: #1d2124; }
+.g-item img { width: 100%; height: auto; aspect-ratio: 22 / 17; object-fit: contain; }
+.g-item span { font-size: 13.5px; margin-top: 6px; color: #61686e; }
+.g-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; }
+.g-nav button { font: inherit; font-size: 18px; line-height: 1; width: 40px; height: 32px; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.g-nav button:hover { border-color: var(--ink); }
+.g-count { font-size: 14px; color: var(--pencil); font-variant-numeric: tabular-nums; min-width: 4em; text-align: center; }
+figure .well img[src*="fea-"], figure .well img[src*="hardware-"] { object-fit: contain; background: #fff; }
+figure.gallery { margin-right: calc(-1 * min(220px, 12vw)); }
+@media (max-width: 900px) { figure.gallery { margin-right: 0; } }
+.data td:first-child { white-space: nowrap; }
+/* projects list: rounded images; the hovered project lifts out */
+.row-img { border-radius: 12px; }
+.row a:hover .row-title, .row a:focus-visible .row-title { text-decoration: none; }
+.row-img, .row-title { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+.row.left .row-title { transform-origin: left center; }
+.row.right .row-title { transform-origin: right center; }
+.row a:hover .row-img, .row a:focus-visible .row-img { transform: translateY(-6px) scale(1.04); box-shadow: 0 18px 40px rgba(20, 24, 32, .18); }
+.row a:hover .row-title, .row a:focus-visible .row-title { transform: scale(1.05); }
+[data-theme="dark"] .row a:hover .row-img, [data-theme="dark"] .row a:focus-visible .row-img { box-shadow: 0 18px 40px rgba(0, 0, 0, .55); }
+@media (prefers-reduced-motion: reduce) { .row-img, .row-title { transition: none; } .row a:hover .row-img, .row a:hover .row-title, .row a:focus-visible .row-img, .row a:focus-visible .row-title { transform: none; } }
+/* QubeSat's photo is tall, so its frame is too */
+.row-img:has(img[src$="qubesat/thumb.jpg"]) { aspect-ratio: 3 / 4; width: 62%; justify-self: center; }
+/* about: contact buttons and rounded portrait */
+.about .portrait .well { border-radius: 12px; }
+@media (min-width: 761px) { .about { padding-right: calc(var(--pad) + clamp(0px, 7vw, 110px)); } }
+.about .contact { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 0; padding: 0; }
+.about .contact a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--ink); text-decoration: none; font-size: 16px; transition: transform .2s ease, border-color .2s ease; }
+.about .contact a:hover, .about .contact a:focus-visible { border-color: var(--ink); transform: translateY(-2px); }
+.about .contact svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 32px; } .about .portrait { order: -1; max-width: 280px; } }
+@media (prefers-reduced-motion: reduce) { .about .contact a { transition: none; } .about .contact a:hover { transform: none; } }
+/* project pages: other work strip at the bottom */
+.more { margin-top: 64px; padding-top: 44px; border-top: 1px solid var(--rule); }
+.more h2 { margin: 0 0 6px; padding: 0 var(--pad); font-size: clamp(28px, 3.4vw, 46px); line-height: 1; font-weight: 750; font-stretch: 70%; }
+.more .marquee { border-bottom: 0; }
+/* about: zoomed-out square portrait */
+.about .portrait .well { aspect-ratio: 1 / 1; }
+/* phones: keep long content inside the screen */
+.p-body > * { min-width: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 860px) {
+  .p-body { grid-template-columns: minmax(0, 1fr); }
+  .p-main table.data { display: block; overflow-x: auto; }
+  .more .m-tile { width: 42vw; }
+}
+.more .m-track { animation-duration: 90s; }
+/* first-open intro: the page draws itself in */
+@keyframes m-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes m-scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes m-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-beam { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+html.intro .bar, html.intro .marquee { border-bottom-color: transparent; }
+html.intro .bar { position: relative; }
+html.intro .bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rule); transform: scaleX(0); transform-origin: left; }
+html.intro.intro-go .bar::after { animation: m-line .9s cubic-bezier(.65, 0, .25, 1) both; }
+html.intro .m-on { clip-path: inset(0 100% 0 0); }
+html.intro.intro-go .m-on { animation: m-wipe .7s cubic-bezier(.65, 0, .25, 1) calc(.1s + var(--i) * 60ms) both; }
+html.intro .row-img.m-on, html.intro .portrait.m-on, html.intro .p-hero.m-on, html.intro .p-main figure.m-on { clip-path: inset(0 0 100% 0); position: relative; }
+html.intro.intro-go .row-img.m-on, html.intro.intro-go .portrait.m-on, html.intro.intro-go .p-hero.m-on, html.intro.intro-go .p-main figure.m-on { animation-name: m-scan; animation-duration: .9s; }
+html.intro.intro-go .row-img.m-on::after, html.intro.intro-go .portrait.m-on::after, html.intro.intro-go .p-hero.m-on::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: var(--ink); z-index: 2;
+  animation: m-beam .9s cubic-bezier(.65, 0, .25, 1) calc(.1s + var(--i) * 60ms) both; }
+@keyframes m-rule { from { background-size: 0% 1px; } to { background-size: 100% 1px; } }
+html.intro .row a.m-on { clip-path: none; }
+html.intro .row + .row a.m-on { border-top-color: transparent; background: linear-gradient(var(--rule), var(--rule)) top left / 0% 1px no-repeat; }
+html.intro.intro-go .row a.m-on { animation-name: m-rule; animation-duration: .9s; }
+@keyframes m-show { to { visibility: visible; } }
+/* hold the page back until the script has set the order; shows anyway after 1.2 s if the script never runs */
+html.intro:not(.intro-go) .bar > *, html.intro:not(.intro-go) main, html.intro:not(.intro-go) .foot { visibility: hidden; animation: m-show 0s 1.2s forwards; }
+/* on refresh, keep the strip hidden for the instant it takes to put it back where it was */
+html.strip-wait .marquee { visibility: hidden; animation: m-show 0s .8s forwards; }
 /* project pages: end */

@@ -438,4 +438,13 @@ html.intro.intro-go .row a.m-on { animation-name: m-rule; animation-duration: .9
 html.intro:not(.intro-go) .bar > *, html.intro:not(.intro-go) main, html.intro:not(.intro-go) .foot { visibility: hidden; animation: m-show 0s 1.2s forwards; }
 /* on refresh, keep the strip hidden for the instant it takes to put it back where it was */
 html.strip-wait .marquee { visibility: hidden; animation: m-show 0s .8s forwards; }
+/* projects list: a short line fades in under the title on hover (always shown on touch screens) */
+.row-text { display: block; }
+.row.right .row-text { text-align: right; }
+.row-blurb { display: block; margin-top: 14px; max-width: 38ch; font-size: 17px; line-height: 1.4; color: var(--pencil);
+  opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.row.right .row-blurb { margin-left: auto; }
+.row a:hover .row-blurb, .row a:focus-visible .row-blurb { opacity: 1; transform: none; }
+@media (hover: none) { .row-blurb { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .row-blurb { transition: none; } }
 /* project pages: end */

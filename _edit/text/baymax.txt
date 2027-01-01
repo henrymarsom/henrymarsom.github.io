@@ -1,0 +1,336 @@
+// BAY-MAX: every piece of text on this project page.
+// Change the words under each [tag]. Keep the [tags] as they are, and don't add or remove any.
+// A blank line between tags is fine. Equations are LaTeX: leave them unless you know LaTeX.
+
+[title]
+BAY-MAX
+
+[dek]   // the one-sentence summary under the title
+An autonomous hospital robot that transports hospital supplies and frees up nurses. Our team won first place at the 2026 Autodesk x Cal Hacks CADathon.
+
+[stat 1 number]
+1st
+
+[stat 1 label]
+place, CADathon
+
+[stat 2 number]
+1.2 mph
+
+[stat 2 label]
+top speed, below walking pace
+
+[stat 3 number]
+1.3 h
+
+[stat 3 label]
+runtime at full draw
+
+[s1 heading]
+Overview
+
+[s1.1 paragraph]
+A big portion of nurses' time in hospitals is spent delivering things to rooms, whether that's surgical tools, medicine, or paperwork, and a lot of time is lost. BAY-MAX hopes to automate this aspect of nursing by having nurses load supplies into the robot ahead of time and call it directly to the necessary room. It's a fixed drive base that carries one swappable cargo module, drives itself to the bedside, and returns to a dock to charge.
+
+[s1.2 paragraph]
+The project came from me and three other students in a CADathon competition. I designed the modular cabinet system containing the medical supplies, as well as the electronics case and drivetrain CAD and architecture.
+
+[s1.3 spec 1 label]
+Drive
+
+[s1.3 spec 1 value]
+Two driven wheels, each a 24 V, 150 W brushless motor with a 30:1 reduction
+
+[s1.3 spec 2 label]
+Steering
+
+[s1.3 spec 2 value]
+Pivoting axle, digital RC servo through a 3:1 belt
+
+[s1.3 spec 3 label]
+Speed
+
+[s1.3 spec 3 value]
+1.2 mph on 4 in wheels
+
+[s1.3 spec 4 label]
+Chassis
+
+[s1.3 spec 4 value]
+Tube frame with 1/4 in aluminum plate
+
+[s1.3 spec 5 label]
+Cargo
+
+[s1.3 spec 5 value]
+Swappable cabinet modules; 304 stainless drawers with actuator locks
+
+[s1.3 spec 6 label]
+Sensing
+
+[s1.3 spec 6 value]
+Two LiDARs, ultrasonic sensors, a camera reading AprilTags
+
+[s1.3 spec 7 label]
+Compute
+
+[s1.3 spec 7 value]
+Raspberry Pi for navigation, STM32 for motor control
+
+[s1.3 spec 8 label]
+Power
+
+[s1.3 spec 8 value]
+24 V, 25 Ah battery, charged at the dock
+
+[s2 heading]
+What It Had to Handle
+
+[s2.1 list item 1]
+Smooth indoor floors with slight slopes, narrow corridors, and people and carts on every side.
+
+[s2.1 list item 2]
+RFID-locked doors and elevators between floors.
+
+[s2.1 list item 3]
+Cargo that has to stay cold, sterile or stable.
+
+[s2.1 list item 4]
+Critical supplies, so failing safe matters more than arriving fast.
+
+[s2.2 paragraph]
+Staff fully load a module in the stock room far ahead of time. When a nurse pings that the supply is needed, the robot badges through doors and elevators to get to the room. At the bed, the nurse badges in with RFID, and the drawer holding their order lights up and unlocks. Then the robot heads back to a charging dock.
+
+[s3 heading]
+Modular Cabinets
+
+[s3.1 label 1]   // numbered label on the drawing
+Shallow drawers: 2 × 57 mm, 2 × 70 mm
+
+[s3.1 label 2]   // numbered label on the drawing
+Medium drawers: 2 × 95 mm
+
+[s3.1 label 3]   // numbered label on the drawing
+Deep drawer: 143 mm
+
+[s3.1 label 4]   // numbered label on the drawing
+Side-by-side drawers: 2 × 183 mm
+
+[s3.1 label 5]   // numbered label on the drawing
+Tall compartment with door: 371 mm
+
+[s3.1 label 6]   // numbered label on the drawing
+Cabinet module
+
+[s3.1 label 7]   // numbered label on the drawing
+Locating frame on the drive base
+
+[s3.1 label 8]   // numbered label on the drawing
+Drive base
+
+[s3.1 caption]   // picture caption
+The cabinet module on the drive base.
+
+[s3.2 paragraph]
+An early criterion was to have every module share the same design, so a person can easily swap what the robot carries. I designed three, including a cooled module for medicine that stays temperature regulated, a foam-insulated module for medicine that has to stay stable, and a sterile module for PPE and surgical tools in an airtight lock. I made the drawers out of 304 stainless steel, with each locked by a linear actuator and marked with an LED.
+
+[s3.3 paragraph]
+A robot that stops and turns in hallways needs to remain upright, so the drawer layout involved a few stability decisions. I designed the drawers to get deeper from top to bottom: two 57 mm and two 70 mm drawers at the top for small items, two 95 mm and one 143 mm drawer in the middle, then two 183 mm half-width drawers and a 371 mm compartment with a door at the bottom. Every drawer runs on 700 mm slides, essentially the full depth of the cabinet.
+
+[s3.4 caption]   // picture caption
+Drawers Pulled Out.
+
+[s3.5 paragraph]
+A module drops into a rectangular locating frame on top of the drive base, lining it up and keeping it from sliding. The three modules fit the same base.
+
+[s4 heading]
+Load and Stability
+
+[s4.1 paragraph]
+Assuming each bay is filled with light medical supplies at 150 kg/m³, there is about 76 kg in the cabinets in total. The heaviest drawer is the 143 mm drawer at about 12 kg.
+
+[s4.2 table header 1]
+Bay
+
+[s4.2 table header 2]
+Estimated load
+
+[s4.2 table header 3]
+Height of center
+
+[s4.2 table row 1 col 1]
+4 shallow drawers
+
+[s4.2 table row 1 col 2]
+3.9 to 5.1 kg each
+
+[s4.2 table row 1 col 3]
+1.19 to 1.40 m
+
+[s4.2 table row 2 col 1]
+2 medium drawers
+
+[s4.2 table row 2 col 2]
+7.4 to 7.5 kg each
+
+[s4.2 table row 2 col 3]
+1.00 to 1.11 m
+
+[s4.2 table row 3 col 1]
+Deep drawer
+
+[s4.2 table row 3 col 2]
+11.9 kg
+
+[s4.2 table row 3 col 3]
+0.88 m
+
+[s4.2 table row 4 col 1]
+2 half-width drawers
+
+[s4.2 table row 4 col 2]
+9.2 kg each
+
+[s4.2 table row 4 col 3]
+0.52 to 0.71 m
+
+[s4.2 table row 5 col 1]
+Door compartment
+
+[s4.2 table row 5 col 2]
+13.2 kg
+
+[s4.2 table row 5 col 3]
+0.62 m
+
+[s4.2 table row 6 col 1]
+Total payload
+
+[s4.2 table row 6 col 2]
+76.5 kg
+
+[s4.2 table row 6 col 3]
+0.90 m
+
+[s4.2 table caption]
+Estimated payload, assuming 150 kg/m³ in every bay.
+
+[s4.3 paragraph]
+The slides have a common 45 kg-per-pair rating, giving the heaviest drawer a margin of about 4.
+
+[s4.4 paragraph]
+The loaded robot's center of gravity is about 12 to 16 in (0.30 to 0.41 m) off the floor. Across the narrower axis the wheels are 556 mm apart, so:
+
+[s4.5 equation]   // math, written in LaTeX
+\theta_{tip} = \arctan\!\left(\frac{t/2}{h}\right) = \arctan\!\left(\frac{0.278}{0.30\text{ to }0.41}\right) \approx 34^\circ \text{ to } 42^\circ
+
+[s4.7 paragraph]
+The layout is what keeps the center of gravity that low. It keeps the tipping angle high and makes the robot safe for hospital use, letting it travel around corners and stop without fear of tipping.
+
+[s5 heading]
+Drive Base
+
+[s5.1 label 1]   // numbered label on the drawing
+Electronics case
+
+[s5.1 label 2]   // numbered label on the drawing
+Steering servo
+
+[s5.1 label 3]   // numbered label on the drawing
+Steering pivot, belt-driven at 3:1
+
+[s5.1 label 4]   // numbered label on the drawing
+Drive wheel: 150 W brushless motor, 30:1
+
+[s5.1 label 5]   // numbered label on the drawing
+Charging dock
+
+[s5.1 label 6]   // numbered label on the drawing
+Tube frame
+
+[s5.1 label 7]   // numbered label on the drawing
+Locating frame for the cargo module
+
+[s5.1 caption]   // picture caption
+The drive base with the cargo module and top plate removed.
+
+[s5.2 paragraph]
+Each driven wheel has its own motor and controller, and each wheel has a 30:1 reduction from a 15:1 planetary gearbox followed by a 2:1 belt. I chose torque over speed so that the robot starts smoothly under a full load and stays below walking pace:
+
+[s5.3 equation]   // math, written in LaTeX
+v = 100\ \text{rpm} \times \pi \times 4\ \text{in} = 1257\ \text{in/min} \approx 1.2\ \text{mph}
+
+[s5.4 paragraph]
+The steering axle pivots about the robot's center, turned by a digital RC servo through a 3:1 belt. This provides the fine steering control that we need in narrow corridors. The electronics case is low down in the middle of the frame, where it contributes to the low center of gravity and stays clear of the wheels and steering.
+
+[s6 heading]
+Traversing the Hospital
+
+[s6.1 paragraph]
+The robot localizes with a camera, reading printed AprilTags at intersections, on door frames and inside elevators. Between the tags, the LiDAR and ultrasonic sensors let the robot watch all four of its sides. The cargo module would block the view of a single LiDAR, so the robot uses two with narrower fields of view. The robot can open doors with an RFID credential issued by the hospital, and elevators can be called over Wi-Fi.
+
+[s7 heading]
+Electronics and Power
+
+[s7.1 paragraph]
+A Raspberry Pi runs navigation and reads the two LiDARs and the ultrasonic sensors. It gives commands to an STM32 microcontroller, which drives the steering servo and commands the two drive wheel motor controllers.
+
+[s7.2 caption]   // picture caption
+The wiring diagram.
+
+[s7.3 paragraph]
+A 24 V, 25 Ah battery runs everything. The motors and drawer actuators run straight off the 24 V rail, a 5 V rail feeds the Pi, sensors and servo, and a 3.3 V rail feeds the STM32:
+
+[s7.4 table header 1]
+Rail
+
+[s7.4 table header 2]
+Loads
+
+[s7.4 table header 3]
+Draw
+
+[s7.4 table header 4]
+Budget
+
+[s7.4 table row 1 col 1]
+24 V
+
+[s7.4 table row 1 col 2]
+Two drive motors at 8 A, two drawer actuators at 0.44 A
+
+[s7.4 table row 1 col 3]
+16.9 A
+
+[s7.4 table row 1 col 4]
+20 A
+
+[s7.4 table row 2 col 1]
+5 V
+
+[s7.4 table row 2 col 2]
+Raspberry Pi 2 A, two LiDARs 0.2 A, two ultrasonic sensors 0.02 A, steering servo
+
+[s7.4 table row 2 col 3]
+2.44 A plus servo
+
+[s7.4 table row 2 col 4]
+10 A
+
+[s7.4 table row 3 col 1]
+3.3 V
+
+[s7.4 table row 3 col 2]
+STM32 microcontroller
+
+[s7.4 table row 3 col 3]
+under 0.1 A
+
+[s7.4 table row 3 col 4]
+–
+
+[s7.4 table caption]
+Power budget at full draw.
+
+[s7.5 paragraph]
+At its worst, the battery lasts around 1.3 hours. In reality it will draw far less than that, and the robot can continuously charge on its own throughout the day. I designed spring-loaded copper contacts on the charging dock that meet the underside of the robot to carry a 29.2 V supply.

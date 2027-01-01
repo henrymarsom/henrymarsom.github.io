@@ -1,0 +1,243 @@
+// OpenCal: every piece of text on this project page.
+// Change the words under each [tag]. Keep the [tags] as they are, and don't add or remove any.
+// A blank line between tags is fine. Equations are LaTeX: leave them unless you know LaTeX.
+
+[title]
+OpenCal
+
+[dek]   // the one-sentence summary under the title
+An open-source computed axial lithography printer. I designed the vial rotation, cut the vial's runout from about 200 µm to about 20 µm, and redesigned the post-processing centrifuge.
+
+[stat 1 number]
+20 µm
+
+[stat 1 label]
+vial runout, from 200
+
+[stat 2 number]
+4:1
+
+[stat 2 label]
+centrifuge gearbox
+
+[stat 3 number]
+~20 g
+
+[stat 3 label]
+at the spinner basket
+
+[s1 heading]
+Overview
+
+[s1.1 paragraph]
+Computed axial lithography (CAL) is a printing technique that creates parts through a light-hardening resin. A vial of the resin spins while a projector shines a computed sequence of images through it, causing the resin to cure with no layers and no supports in the part. OpenCal takes the CAL technology developed at UC Berkeley and makes it open source, a printer anyone can build and contribute to.
+
+[s1.2 paragraph]
+I was one of the undergraduate engineers on OpenCal V2, in Prof. Hayden Taylor's lab. I designed the vial rotation, the bearing stage that holds the vial on a true axis, and the centrifuge used to clean parts after printing.
+
+[s1.3 caption]   // picture caption
+OpenCal V2
+
+[s1.4 caption]   // picture caption
+The Panels Removed
+
+[s2 heading]
+Correcting Vial Runout
+
+[s2.1 paragraph]
+CAL needs the vial to turn about one axis with the images being computed on that axis. If the vial wobbles, each image lands in a slightly incorrect place in space and the part forms incorrectly.
+
+[s2.2 paragraph]
+I measured it with a dial indicator against the vial wall, turning the vial through a full revolution and reading the total swing. The starting setup read about 200 µm.
+
+[s2.3 paragraph]
+In the earlier stage the vial was held at its ends mainly by a stepper motor and printed caps on its top and bottom. Its position on the axis depended on all of the independent fits lining up.
+
+[s2.4 paragraph]
+My fix was to carry the vial on bearings instead, set on printed posts around its base, each seated flush with no movement. This fully constrains the vial on the rotation axis, and a stepper motor turns the vial through the vial lid. With the updated design and bearing stage the dial indicator read about 20 µm, a tenfold improvement.
+
+[s2.5 left caption]   // picture caption
+Section View of Initial Design.
+
+[s2.5 right caption]   // picture caption
+A Printed Bearing Prototype.
+
+[s3 heading]
+Vials of Any Size
+
+[s3.1 paragraph]
+The vial system is parametric and can be up to 153 mm tall and 100 mm across. The lid is always 5 mm wider than the vial, and the plug that seals the vial uses a set clearance.
+
+[s3.2 paragraph]
+The lid seals with an O-ring with about 2% stretch over the groove, preventing any resin from leaking during the printing process.
+
+[s3.3 equation]   // math, written in LaTeX
+d_{O\text{-}ring} \approx \frac{d_{groove}}{1.02}
+
+[s3.4 table header 1]
+Parameter
+
+[s3.4 table header 2]
+Type
+
+[s3.4 table header 3]
+Value
+
+[s3.4 table row 1 col 1]
+Vial height
+
+[s3.4 table row 1 col 2]
+Variable
+
+[s3.4 table row 1 col 3]
+up to 153 mm (150 mm large vial)
+
+[s3.4 table row 2 col 1]
+Vial diameter
+
+[s3.4 table row 2 col 2]
+Variable
+
+[s3.4 table row 2 col 3]
+up to 100 mm
+
+[s3.4 table row 3 col 1]
+Vial wall thickness
+
+[s3.4 table row 3 col 2]
+Variable
+
+[s3.4 table row 3 col 3]
+2.5 mm (large vial)
+
+[s3.4 table row 4 col 1]
+Diametral clearance
+
+[s3.4 table row 4 col 2]
+Variable
+
+[s3.4 table row 4 col 3]
+0.254 mm (large vial)
+
+[s3.4 table row 5 col 1]
+Lid diameter
+
+[s3.4 table row 5 col 2]
+Derived
+
+[s3.4 table row 5 col 3]
+vial diameter + 5 mm
+
+[s3.4 table row 6 col 1]
+Lid, plug, hex key heights
+
+[s3.4 table row 6 col 2]
+Fixed
+
+[s3.4 table row 6 col 3]
+4 mm, 8 mm, 3 mm
+
+[s3.4 table row 7 col 1]
+O-ring cross-section, groove width
+
+[s3.4 table row 7 col 2]
+Fixed
+
+[s3.4 table row 7 col 3]
+3.531 mm, 4.953 mm
+
+[s3.4 table caption]
+The vial table exists in the open-source Onshape CAD. Changing the variable rows regenerates the lid, plug and holder.
+
+[s4 heading]
+Cleaning the Part
+
+[s4.1 paragraph]
+A CAL part comes out of the vial coated in uncured resin, which has to come off before the part is washed and post-cured. Spinning the part throws the excess resin off, so I redesigned a hand-powered centrifuge for this post-processing.
+
+[s4.2 label 1]   // numbered label on the drawing
+Hand crank
+
+[s4.2 label 2]   // numbered label on the drawing
+Gearbox cover, with a 4:1 planetary gearbox inside
+
+[s4.2 label 3]   // numbered label on the drawing
+Carrying handle
+
+[s4.2 label 4]   // numbered label on the drawing
+Perforated spinner basket
+
+[s4.2 label 5]   // numbered label on the drawing
+Housing, printed in three segments
+
+[s4.2 caption]   // picture caption
+The centrifuge with the door and front housing removed.
+
+[s4.3 paragraph]
+A crank on the lid drives the planetary gearbox. The sun gear and the three planets are the same size, and the fixed ring gear is three times the sun. This gives a 4:1 ratio for a high, steady speed:
+
+[s4.4 equation]   // math, written in LaTeX
+\omega_{sun} = \left(1 + \frac{Z_{ring}}{Z_{sun}}\right)\omega_{carrier} = (1 + 3)\,\omega_{carrier} = 4\,\omega_{carrier}
+
+[s4.5 paragraph]
+The part sits in a perforated basket that lets the resin fly out through the holes. The acceleration it feels at radius r is:
+
+[s4.6 equation]   // math, written in LaTeX
+a = \omega^2 r
+
+[s4.7 table header 1]
+Crank speed
+
+[s4.7 table header 2]
+Basket speed
+
+[s4.7 table header 3]
+Acceleration at r = 80 mm
+
+[s4.7 table row 1 col 1]
+1 rev/s
+
+[s4.7 table row 1 col 2]
+240 rpm
+
+[s4.7 table row 1 col 3]
+51 m/s&sup2; (5 g)
+
+[s4.7 table row 2 col 1]
+1.5 rev/s
+
+[s4.7 table row 2 col 2]
+360 rpm
+
+[s4.7 table row 2 col 3]
+114 m/s&sup2; (12 g)
+
+[s4.7 table row 3 col 1]
+2 rev/s
+
+[s4.7 table row 3 col 2]
+480 rpm
+
+[s4.7 table row 3 col 3]
+202 m/s&sup2; (21 g)
+
+[s4.7 table caption]
+Estimated spin at comfortable cranking speeds.
+
+[s4.8 paragraph]
+The 4:1 gearbox is what makes the hand post-processor effective, with four times the speed causing sixteen times the acceleration. The housing is about 260 mm across, so the base, upper ring, and lid are each printed in three segments. A hinged door gives easy access to the basket, and two handles let you hold the centrifuge steady while you spin.
+
+[s4.9 caption]   // picture caption
+The assembled centrifuge.
+
+[s5 heading]
+Built for Any Projector
+
+[s5.1 paragraph]
+The projector mount in the OpenCal CAD is also driven by a parametric table. Seven values describe the projector: H_F, H_S, L_B, L_S, Width, Hole_Size and Y_flip. Changing them regenerates the CAD of the projector interface, base, locators and shroud. The lens angle stays fixed at 13.18°, set by a 1.2:1 throw ratio.
+
+[s6 heading]
+Future Improvements
+
+[s6.1 list item 3]
+Add a one-way clutch to the centrifuge so the basket can coast down more easily when you stop.

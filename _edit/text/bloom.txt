@@ -1,0 +1,366 @@
+// Project Bloom: every piece of text on this project page.
+// Change the words under each [tag]. Keep the [tags] as they are, and don't add or remove any.
+// A blank line between tags is fine. Equations are LaTeX: leave them unless you know LaTeX.
+
+[title]
+Project Bloom
+
+[dek]   // the one-sentence summary under the title
+A spring-based strength trainer for older adults that sets its own resistance, counts every rep, and opens a flower on a bedside display as the week's workouts add up.
+
+[stat 1 number]
+25 lbf
+
+[stat 1 label]
+max handle force
+
+[stat 2 number]
+5:1
+
+[stat 2 label]
+pulley block
+
+[stat 3 number]
+400 mm
+
+[stat 3 label]
+handle travel
+
+[s1 heading]
+Overview
+
+[s1.1 paragraph]
+Project Bloom is an adaptive strength training device designed for older adults. It uses springs and a linear actuator to replicate elastic band mechanics, with the resistance growing through the motion and smallest where the joints are weakest. The user turns a dial between sets and the machine stretches the springs to move to a new strength level. Every rep is measured, and a separate display called the HomePot shows the week's progress on a digital display as well as a mechanical flower that opens more each workout day.
+
+[s1.2 paragraph]
+I worked through the mechanical design, creating the spring carriage, the pulley block, the frame and dovetail floor tiles, the electronics enclosure and the HomePot flower mechanism. I also contributed to the electronics and IoT connectivity on this two-person project.
+
+[s1.3 caption]   // picture caption
+The finished training unit.
+
+[s1.4 spec 1 label]
+Resistance
+
+[s1.4 spec 1 value]
+Two extension springs, 6.6 lbf/in each, through a 5:1 pulley block
+
+[s1.4 spec 2 label]
+Handle travel
+
+[s1.4 spec 2 value]
+400 mm (carriage moves 80 mm)
+
+[s1.4 spec 3 label]
+Actuator
+
+[s1.4 spec 3 value]
+OK648 linear actuator, 1500 N, 150 mm stroke
+
+[s1.4 spec 4 label]
+Sensing
+
+[s1.4 spec 4 value]
+600 PPR quadrature encoder; 20 kg load cell with HX711 24-bit ADC
+
+[s1.4 spec 5 label]
+Controllers
+
+[s1.4 spec 5 value]
+Two ESP32-S3 boards running MicroPython
+
+[s1.4 spec 6 label]
+Safety
+
+[s1.4 spec 6 value]
+5 A fuse, hardware E-stop, boot pull-downs on the H-bridge
+
+[s2 heading]
+How it works
+
+[s2.1 label 1]   // numbered label on the drawing
+Extension springs, two in parallel
+
+[s2.1 label 2]   // numbered label on the drawing
+Linear actuator, pushes the spring anchor to set the preload
+
+[s2.1 label 3]   // numbered label on the drawing
+Spring anchor, moved by the actuator
+
+[s2.1 label 4]   // numbered label on the drawing
+Moving pulleys on the carriage
+
+[s2.1 label 5]   // numbered label on the drawing
+Cord, 5:1 block
+
+[s2.1 label 6]   // numbered label on the drawing
+Load cell on the cord's dead end, inside the carriage
+
+[s2.1 label 7]   // numbered label on the drawing
+Encoder on the fixed-pulley shaft
+
+[s2.1 label 8]   // numbered label on the drawing
+Selector dial
+
+[s2.1 label 9]   // numbered label on the drawing
+E-stop
+
+[s2.1 label 10]   // numbered label on the drawing
+Electronics enclosure
+
+[s2.1 label 11]   // numbered label on the drawing
+Dovetailed floor tiles
+
+[s2.1 caption]   // picture caption
+The Training Unit.
+
+[s2.2 paragraph]
+You pull a D-grip handle on a cord that runs through a 5:1 pulley block to a carriage held back by two extension springs. A linear actuator preloads the springs' back anchor to stretch them before you start, which is how the machine adjusts the load. The cord ends at a load cell inside the carriage.
+
+[s2.3 paragraph]
+Bloom is two separate devices. The trainer's ESP32-S3 reads the encoder, load cell, and selector dial while also driving the actuator. The HomePot's ESP32-S3 cues the display and the flower servo. ESP-NOW links the two wirelessly, such that the HomePot can go anywhere without a cable.
+
+[s2.4 caption]   // picture caption
+System Block Diagram.
+
+[s2.5 paragraph]
+To run a workout, you set the resistance with the dial. The actuator moves to set the spring preload, and you can begin the set. During the set, the trainer counts reps and records your pull force, sending the data to the HomePot: <i>workout start</i>, <i>rep update</i>, <i>set complete</i> and <i>workout complete</i>.
+
+[s3 heading]
+Adjusting the Load
+
+[s3.1 paragraph]
+Extension springs follow Hooke's law and can be easily measured.
+
+[s3.2 equation]   // math, written in LaTeX
+F = F_{init} + k\,\Delta x
+
+[s3.3 paragraph]
+Including \(x_0\) the installed stretch, \(p\) the preload set by the actuator, and \(x\) the handle travel, the force at the handle (ignoring friction) is:
+
+[s3.4 equation]   // math, written in LaTeX
+F_{handle} \approx \frac{F_{init} + k\left(x_0 + p + x/5\right)}{5}
+
+[s3.5 paragraph]
+The preload \(p\) appears through the linear actuator offset. The slope of the force curve is always \(k/25\) per mm, and the actuator shifts the force curve up or down without altering the slope. The two springs act in parallel, so \(k = 2 \times 6.6 = 13.2\) lbf/in, or 2.31 N/mm. Over one full pull, the force rises by \(2.31 \times 80 / 5 = 37\) N (8.3 lbf) at every setting, and each millimeter of preload adds \(2.31/5 = 0.46\) N at the handle.
+
+[s3.6 paragraph]
+The 5:1 ratio allows the machine to stay compact. 400 mm of handle travel only causes 80 mm of spring stretch, so the springs, carriage, and actuator fit compactly within the short frame. The actuator doesn't need to move during a rep so the load changes occur during the adjustments between sets. This also keeps all sensor readings accurate, without any induced interference from the 12 V actuator.
+
+[s3.7 paragraph]
+As the springs have 13.4 lbf of initial tension and 0.5 in of initial stretch, the handle starts at 4.0 lbf with the actuator unextended. The actuator has 86 mm of stroke to increase the preload.
+
+[s3.8 table header 1]
+Preload
+
+[s3.8 table header 2]
+Start of pull
+
+[s3.8 table header 3]
+End of pull
+
+[s3.8 table header 4]
+End of pull, with friction
+
+[s3.8 table row 1 col 1]
+0 mm (home)
+
+[s3.8 table row 1 col 2]
+17.8 N (4.0 lbf)
+
+[s3.8 table row 1 col 3]
+54.8 N (12.3 lbf)
+
+[s3.8 table row 1 col 4]
+67 N (15.0 lbf)
+
+[s3.8 table row 2 col 1]
+25 mm
+
+[s3.8 table row 2 col 2]
+29.4 N (6.6 lbf)
+
+[s3.8 table row 2 col 3]
+66.3 N (14.9 lbf)
+
+[s3.8 table row 2 col 4]
+81 N (18.2 lbf)
+
+[s3.8 table row 3 col 1]
+50 mm
+
+[s3.8 table row 3 col 2]
+40.9 N (9.2 lbf)
+
+[s3.8 table row 3 col 3]
+77.9 N (17.5 lbf)
+
+[s3.8 table row 3 col 4]
+95 N (21.4 lbf)
+
+[s3.8 table row 4 col 1]
+75 mm
+
+[s3.8 table row 4 col 2]
+52.5 N (11.8 lbf)
+
+[s3.8 table row 4 col 3]
+89.5 N (20.1 lbf)
+
+[s3.8 table row 4 col 4]
+109 N (24.5 lbf)
+
+[s3.8 table row 5 col 1]
+86 mm (full stroke)
+
+[s3.8 table row 5 col 2]
+57.8 N (13.0 lbf)
+
+[s3.8 table row 5 col 3]
+94.8 N (21.3 lbf)
+
+[s3.8 table row 5 col 4]
+116 N (26.0 lbf)
+
+[s3.8 table caption]
+Force Across the Preload Range. The friction column uses the hand-calc estimate below.
+
+[s3.9 paragraph]
+Friction is important as the cord tightly wraps through multiple pulleys. Taking 95% efficiency per pulley (an estimate for a 608 bearing), the block's true advantage is \((1 - 0.95^5)/(1 - 0.95) = 4.52\) instead of 5, and the exit pulley and roller after it reduce another \(0.95^2 = 0.90\). Therefore, the handle force is around 22% above the ideal value.
+
+[s3.10 caption]   // picture caption
+Extension springs and the linear actuator.
+
+[s4 heading]
+Carrying Load through the Parts
+
+[s4.1 paragraph]
+Most of the structure is 3D printed, so the parts in the load path were calculated at the 25 lbf limit. At that limit the springs carry 5 × 111 = 556 N in total (278 N each), and every strand of the block carries 111 N.
+
+[s4.2 table header 1]
+Part
+
+[s4.2 table header 2]
+Load
+
+[s4.2 table header 3]
+Capacity
+
+[s4.2 table header 4]
+Margin
+
+[s4.2 table row 1 col 1]
+Carriage and fixed pulleys (180° wrap)
+
+[s4.2 table row 1 col 2]
+2T = 222 N, about 270 N with friction
+
+[s4.2 table row 1 col 3]
+608 bearing, about 1,370 N static
+
+[s4.2 table row 1 col 4]
+5 to 6
+
+[s4.2 table row 2 col 1]
+Exit pulley (90° wrap)
+
+[s4.2 table row 2 col 2]
+&radic;2 × T = 157 N
+
+[s4.2 table row 2 col 3]
+608 bearing
+
+[s4.2 table row 2 col 4]
+about 9
+
+[s4.2 table row 3 col 1]
+Roller (10° bend)
+
+[s4.2 table row 3 col 2]
+2 × 111 × sin 5° = 19 N
+
+[s4.2 table row 3 col 3]
+608 bearing
+
+[s4.2 table row 3 col 4]
+large
+
+[s4.2 table row 4 col 1]
+Linear actuator
+
+[s4.2 table row 4 col 2]
+556 N holding
+
+[s4.2 table row 4 col 3]
+1,500 N rated
+
+[s4.2 table row 4 col 4]
+2.7
+
+[s4.2 table row 5 col 1]
+Load cell
+
+[s4.2 table row 5 col 2]
+111 N = 11.3 kgf
+
+[s4.2 table row 5 col 3]
+20 kg
+
+[s4.2 table row 5 col 4]
+57% of range
+
+[s4.2 table caption]
+Loads at the 25 lbf design limit.
+
+[s4.3 paragraph]
+The cord's bend ratio is the pulley pitch diameter over the cord diameter: 42.8 / 2.8 = 15. The pulleys are large enough not to wear the synthetic cord down.
+
+[s4.4 paragraph]
+The frame is much longer than a printer bed could support, so the base is joined with dovetails. Every pulley has a pulley guard so that the cord doesn't fall out of its groove if the machine ever goes slack.
+
+[s5 heading]
+Measuring the Reps
+
+[s5.1 paragraph]
+A 600 PPR quadrature encoder sits on a live axle pulley shaft driven by the cord. The two channels are a quarter cycle apart, so the firmware counts every edge on both channels, 2400 counts per revolution, and uses their order for direction. Decoding runs in an interrupt handler so counts aren't missed during a fast pull. For \(n\) counts on a pulley of radius \(r\):
+
+[s5.2 equation]   // math, written in LaTeX
+\theta = \frac{2\pi n}{2400}, \qquad x = r\,\theta
+
+[s5.3 paragraph]
+The encoder pulley's pitch radius is 21.4 mm and one count is 0.056 mm of cord. The encoder pulley sits after the third strand of the block, where the cord moves at 3/5 of handle speed, so one count is 0.093 mm at the handle, 10.7 counts per millimeter of handle travel, and about 4,280 counts over a full 400 mm pull.
+
+[s5.4 paragraph]
+A rep is an extension and return of the cord; the firmware counts one when the handle goes out at least 2 in and comes back within 1 in of the start. It ignores anything shorter than 250 ms. The extent of each rep gives range of motion and its duration gives speed, so slowing reps show fatigue within a set, which is recorded.
+
+[s5.5 paragraph]
+The load cell sits inside the far end of the carriage, attached to the end of the cord. It reads the tension in the strand, equal to the handle force when friction is ignored. Its millivolt bridge output goes through an HX711 24-bit ADC. At the design limit it reads 11.3 kgf, 57% of its 20 kg range.
+
+[s6 heading]
+Safe to Use
+
+[s6.1 paragraph]
+Bloom is meant for older adults training at home, often with nobody else in the room, so safety layers are a crucial aspect of the design.
+
+[s6.2 paragraph]
+The actuator runs from a 12 V supply through a 5 A fuse and the emergency stop before it reaches the IBT-2 H-bridge. The E-stop cuts motor power in hardware, and it works even if the code hangs. 10 kΩ pull-down resistors hold the H-bridge inputs low while the ESP32 boots, so the actuator can't twitch. The ESP32, HX711 and the encoder's 4.7 kΩ pull-up resistors run on 3.3 V logic. All supplies share one ground.
+
+[s6.4 caption]   // picture caption
+Electronics Enclosure.
+
+[s7 heading]
+Progress Display
+
+[s7.1 paragraph]
+The HomePot shows progress through its mechanical flower. It's a separate ESP32-S3 with a TFT display and a servo-driven flower. The display shows the weekly goal, the last workout and the current set. It switches to a summary when a workout ends, and tracks the heaviest load each session.
+
+[s7.2 paragraph]
+The flower is a rack and pinion. The servo drives a 20-tooth rack up through the center of the pot, about 3 in of travel, and the rack turns a pinion at the root of each of the seven petals. As workout days add up, the rack rises and the petals open.
+
+[s8 heading]
+Future Improvements
+
+[s8.3 list item 1]
+I would add position feedback to the actuator, so the preload is measured directly.
+
+[s8.3 list item 3]
+Calibrate the load cell through the handle instead of on the carriage, so the reading is as accurate as possible.

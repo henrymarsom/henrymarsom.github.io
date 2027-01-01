@@ -1,0 +1,297 @@
+// Project J3D: Wearable Gripper: every piece of text on this project page.
+// Change the words under each [tag]. Keep the [tags] as they are, and don't add or remove any.
+// A blank line between tags is fine. Equations are LaTeX: leave them unless you know LaTeX.
+
+[title]
+Project J3D: Wearable Gripper
+
+[dek]   // the one-sentence summary under the title
+A forearm-mounted base with snap-in modules (a hook, a phone holder, a cup holder, a container and a stationery holder) that click on with one push and release with two buttons.
+
+[stat 1 number]
+5
+
+[stat 1 label]
+snap-in modules
+
+[stat 2 number]
+±.005 in
+
+[stat 2 label]
+general print tolerance
+
+[stat 3 number]
+3×
+
+[stat 3 label]
+thinner base than the first iteration
+
+[s1 heading]
+Overview
+
+[s1.1 paragraph]
+J3D is a modular gripping device that works as an extra hand. It straps to the forearm and holds whatever you need, from a water bottle or a phone to a few pencils or pens. Every module uses the same universal buckle, so a new attachment only has to copy one interface.
+
+[s1.2 paragraph]
+This was a six-person project in ENGIN 29. I was the principal CAD engineer, designing the anchor base, universal buckle, buttons, handles and the modules, printing and iterating on every part. I assembled the prototype for the class showcase.
+
+[s1.3 caption]   // picture caption
+The prototype on the wrist, with the modules in front.
+
+[s2 heading]
+A Puck to a Plate
+
+[s2.1 paragraph]
+My first iteration was a round puck, 57 mm across and 26 mm tall, with a bulky side clip. It worked as a proof of concept, but it was too clunky to use on your wrist. Over the next versions I kept the 57 mm (2.25 in) size and cut the base down to a plate .313 in (8 mm) thick, about a third of the original height.
+
+[s2.2 left caption]   // picture caption
+First version: a puck with a side clip.
+
+[s2.2 right caption]   // picture caption
+Final version: an 8 mm anchor base with handles and strap.
+
+[s2.3 paragraph]
+Printing problems led to a few small changes. Internal pockets needed printing support that was hard to remove, and some features weren't printing accurately enough. I reshaped those features to print cleanly, a simple design change to make manufacturing easier. The buckle also moved from an angled design to a horizontal one, which made it easier to print.
+
+[s3 heading]
+A Universal Buckle
+
+[s3.1 paragraph]
+The universal modular interface (drawing UMA-00) fixes the buckle geometry, and every module uses it. I designed two cantilevered prongs that flex inward as they pass through the slot in the anchor base, then spring out behind it. This provides one-way insertion where pushing it in causes it to click, and it won't pull out until you press the two side buttons together.
+
+[s3.2 caption]   // picture caption
+Dual Prongs for the Buckle
+
+[s3.3 paragraph]
+The prongs are 1.000 ± .005 in across and the slot is .875 ± .005 in, so each prong deflects about 1/16 in on the way in. Treating each prong as a cantilever, the peak strain at its root is:
+
+[s3.4 equation]   // math, written in LaTeX
+\varepsilon = \frac{3\,t\,\delta}{2\,L^2} = \frac{3(0.16)(0.0625)}{2(0.57)^2} \approx 0.046
+
+[s3.5 paragraph]
+Here t is the prong width, about .16 in, and L is its free length, .568 in. A strain of about 4.6% is more than PLA takes before it starts to yield, which explains the material results. PETG tolerated the most strain before plasticity, and therefore gave the cleanest click.
+
+[s3.6 paragraph]
+I printed the buckle in PLA, PETG and TPU. PLA and PETG both snap in with a clean click, and PETG feels the most elastic. TPU is the most flexible, so the module slides in with a rubbery fit instead of a click.
+
+[s4 heading]
+Buttons
+
+[s4.1 paragraph]
+The release buttons sit loose in the base with no fasteners. Each button is .451 ± .005 in tall in a .486 ± .005 in pocket, and its shape only clears the opening at a specific angle. You tilt it in, it drops flat, and its geometry stops it from coming back out. Pressing both buttons releases the modular component.
+
+[s4.2 paragraph]
+The handles that hold the strap press into the base: a &Oslash;.170 ± .001 in pin in a &Oslash;.172 ± .001 in hole. It press-fits in, won't easily come out, and can still be removed if the user really wants to take them off.
+
+[s5 heading]
+The Phone Clamp
+
+[s5.1 paragraph]
+The phone holder uses rack and pinion jaws that run in a printed base, with one long gear running between the two racks. If you turn the cross knob on the end of the gear, both jaws move at once, in opposite directions, so the phone is always clamped in the center.
+
+[s5.2 caption]   // picture caption
+Phone holder: left rack (1), base (2), right rack (3) and central gear (4).
+
+[s5.3 table header 1]
+Feature
+
+[s5.3 table header 2]
+Value
+
+[s5.3 table row 1 col 1]
+Central gear
+
+[s5.3 table row 1 col 2]
+16 teeth, tip radius .360 in, root radius .270 in
+
+[s5.3 table row 2 col 1]
+Linear pitch
+
+[s5.3 table row 2 col 2]
+.126 in
+
+[s5.3 table row 3 col 1]
+Pressure angle
+
+[s5.3 table row 3 col 2]
+20.7°
+
+[s5.3 table row 4 col 1]
+Tooth depth
+
+[s5.3 table row 4 col 2]
+.080 in
+
+[s5.3 table row 5 col 1]
+Racks
+
+[s5.3 table row 5 col 2]
+19 teeth each, .250 in thick, 3.938 in wide
+
+[s5.3 table row 6 col 1]
+Jaw travel
+
+[s5.3 table row 6 col 2]
+2.389 in per rack (the toothed length)
+
+[s5.3 table row 7 col 1]
+Gear journal
+
+[s5.3 table row 7 col 2]
+&Oslash;.365 ± .005 in in &Oslash;.375 +.007/−.003 in, RC3
+
+[s5.3 table caption]
+Gear and rack geometry from drawings UMA-05-02, -03 and -04.
+
+[s5.4 paragraph]
+Sixteen teeth at a .126 in pitch put the gear's pitch circle at 2.016 in around, so its pitch radius is:
+
+[s5.5 equation]   // math, written in LaTeX
+r_p = \frac{N\,p}{2\pi} = \frac{16 \times 0.126}{2\pi} = 0.321\ \text{in}\ (8.15\ \text{mm})
+
+[s5.6 paragraph]
+Each turn of the knob moves each jaw 2.016 in, so the gap closes easily. Around one turn takes the jaws from fully open to closed. The teeth run down the width of the racks, such that the rack and pinion can never twist.
+
+[s5.7 paragraph]
+For grip strength, the gear drives both racks at once, so a twist T on the knob splits between the two jaws. Assuming a firm fingertip twist of about 0.2 N&middot;m:
+
+[s5.8 equation]   // math, written in LaTeX
+F_{jaw} = \frac{T}{2\,r_p} = \frac{0.2}{2 \times 0.00815} \approx 12\ \text{N}
+
+[s5.9 paragraph]
+Each jaw squeezes the phone with about 12 N. There is a static friction coefficient of about 0.4 between the printed jaws and the phone case, and the faces can hold about 1 kg. A phone typically weighs at most 0.2 kg, so the clamp holds about five times its weight.
+
+[s5.10 paragraph]
+The teeth are nowhere near their limit. Using the Lewis bending equation with the 1.02 mm module (.126 in / &pi;), the 100 mm face width, a form factor of 0.296 for 16 teeth, and a yield stress of 30 MPa for printed PLA:
+
+[s5.11 equation]   // math, written in LaTeX
+F_t = \sigma\, b\, m\, Y = 30 \times 100 \times 1.02 \times 0.296 \approx 900\ \text{N}
+
+[s5.12 paragraph]
+The result is 75 times the force a hand puts through the knob, so the limit on grip is how hard you twist. The wide face that keeps the rack and pinion square is the main reason the teeth are so strong.
+
+[s6 heading]
+Clearance and Interference Fits
+
+[s6.1 paragraph]
+Most dimensions carry ±.005 in, which is what our printers could repeat. Features that set how parts go together got their own fits:
+
+[s6.2 table header 1]
+Joint
+
+[s6.2 table header 2]
+Fit
+
+[s6.2 table header 3]
+Critical Dimensions
+
+[s6.2 table row 1 col 1]
+Module buckle into anchor base
+
+[s6.2 table row 1 col 2]
+Snap fit
+
+[s6.2 table row 1 col 3]
+1.000 ± .005 in into .875 ± .005 in
+
+[s6.2 table row 2 col 1]
+Release button in base
+
+[s6.2 table row 2 col 2]
+Geometric interlock
+
+[s6.2 table row 2 col 3]
+.451 ± .005 in in .486 ± .005 in
+
+[s6.2 table row 3 col 1]
+Handle pin in base
+
+[s6.2 table row 3 col 2]
+RC3
+
+[s6.2 table row 3 col 3]
+&Oslash;.170 ± .001 in in &Oslash;.172 ± .001 in
+
+[s6.2 table row 4 col 1]
+Container lid pivot
+
+[s6.2 table row 4 col 2]
+RC9
+
+[s6.2 table row 4 col 3]
+#6-32 screw (&Oslash;.138 in) in .150 ± .005 in
+
+[s6.2 table row 5 col 1]
+Lid pivot alignment
+
+[s6.2 table row 5 col 2]
+RC7
+
+[s6.2 table row 5 col 3]
+&Oslash;.138 in in &Oslash;.141 +.001/−.003 in
+
+[s6.2 table row 6 col 1]
+#10-32 screw in printed hole
+
+[s6.2 table row 6 col 2]
+RC5, partial thread
+
+[s6.2 table row 6 col 3]
+&Oslash;.190 in in &Oslash;.191 +.003/−.001 in
+
+[s6.2 table row 7 col 1]
+Phone holder gear in base
+
+[s6.2 table row 7 col 2]
+RC3
+
+[s6.2 table row 7 col 3]
+&Oslash;.365 ± .005 in in &Oslash;.375 +.007/−.003 in
+
+[s6.2 table caption]
+Selected fits from the fits tables.
+
+[s6.3 paragraph]
+The anchor base has tighter tolerances because it is the universal buckle every modular part uses. Perpendicularity on its side faces keeps the handle loads balanced. Symmetry keeps the two buckle prongs engaging evenly. True position on the handle holes matters a lot, as a few hundredths of an inch could leave a wall too thin. Flatness on the mating faces of the base and the universal module allows them to seat without interference.
+
+[s6.4 caption]   // picture caption
+A Batch of Modular Test Prints
+
+[s7 heading]
+Drawings
+
+[s7.1 drawing 1 caption]
+Anchor base (B-00)
+
+[s7.1 drawing 2 caption]
+Universal modular interface (UMA-00)
+
+[s7.1 drawing 3 caption]
+Buckle release button (B-01)
+
+[s7.1 drawing 4 caption]
+Base and strap subassembly (BS-00)
+
+[s7.1 drawing 5 caption]
+Phone holder subassembly (PH-00)
+
+[s7.1 drawing 6 caption]
+Phone modular base (UMA-05-01)
+
+[s7.1 drawing 7 caption]
+Left pinion rack (UMA-05-02)
+
+[s7.1 drawing 8 caption]
+Central gear (UMA-05-04)
+
+[s7.1 gallery caption]
+Detail drawings for parts I designed. Click a drawing to open it full size.
+
+[s8 heading]
+Future Improvements
+
+[s8.1 list item 1]
+Add a ratchet to the phone clamp's gear, so that the grip isn't only held by the force of friction.
+
+[s8.1 list item 4]
+Design the base and buckle for injection molding, so it can be made cheaply in high quantity.

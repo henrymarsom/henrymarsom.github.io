@@ -1,0 +1,372 @@
+// QubeSat: every piece of text on this project page.
+// Change the words under each [tag]. Keep the [tags] as they are, and don't add or remove any.
+// A blank line between tags is fine. Equations are LaTeX: leave them unless you know LaTeX.
+
+[title]
+QubeSat
+
+[dek]   // the one-sentence summary under the title
+A 2U satellite that will test a diamond gyroscope in low Earth orbit. I'm the project manager: I lead integration, and I qualified the battery and built the solar array, harness and inhibit switches.
+
+[stat 1 number]
+~4%
+
+[stat 1 label]
+first spin resonance dip
+
+[stat 2 number]
+76.3 Wh
+
+[stat 2 label]
+battery, under the 80 Wh limit
+
+[stat 3 number]
+48
+
+[stat 3 label]
+solar cells on four sides
+
+[s1 heading]
+Overview
+
+[s1.1 paragraph]
+QubeSat is a 2U CubeSat designed to test how effective a quantum gyroscope is in low Earth orbit. The payload fires a laser through a diamond and measures how brightly it glows through a filter, compared against a baseline MEMS gyroscope. I am the project manager, working toward a March 2027 handoff and an August 2027 launch, all through NASA's CubeSat Launch Initiative (CSLI).
+
+[s1.2 paragraph]
+As the project manager for the team, I coordinate 15 students across mechanical, RF and electrical, and physics. I focus mainly on systems integration, and I handled the battery qualification, the solar array, the wire harness and the inhibit switches myself.
+
+[s1.3 spec 1 label]
+Size
+
+[s1.3 spec 1 value]
+2U, 100 × 100 × 227 mm
+
+[s1.3 spec 2 label]
+Mass
+
+[s1.3 spec 2 value]
+2.25 kg in CAD
+
+[s1.3 spec 3 label]
+Sensor
+
+[s1.3 spec 3 value]
+NV diamond, 3 × 3 mm, 520 nm laser, silicon photodiode
+
+[s1.3 spec 4 label]
+Reference
+
+[s1.3 spec 4 value]
+Bosch BMX160 MEMS gyroscope
+
+[s1.3 spec 5 label]
+Computers
+
+[s1.3 spec 5 value]
+PyCubed for the satellite, ESP32-S3 for the payload
+
+[s1.3 spec 6 label]
+Power
+
+[s1.3 spec 6 value]
+Six 18650 cells, 2S3P, 7.2 V; 48 solar cells on four sides
+
+[s1.3 spec 7 label]
+Radio
+
+[s1.3 spec 7 value]
+1 W LoRa, 70 cm band, about 1 kbps
+
+[s1.3 spec 8 label]
+Structure
+
+[s1.3 spec 8 value]
+7075-T651 aluminum
+
+[s1.3 spec 9 label]
+Orbit
+
+[s1.3 spec 9 value]
+About 400 km, 51.6°, released from the ISS
+
+[s2 heading]
+Gyroscope with a Diamond
+
+[s2.1 paragraph]
+This section explains how the experiment works and how the satellite functions. The idea for a quantum gyroscope is that a gyroscope built on atomic spins should drift far less than a machined part. The original UC Berkeley proposal estimated ten times better sensitivity and a hundred times less drift. The goal of the QubeSat project is to adapt the research and test it in real flight.
+
+[s2.2 paragraph]
+A nitrogen-vacancy (NV) center is essentially a nitrogen atom next to a missing carbon atom. Green light puts the electrons into a known spin state, and the diamond turns with the satellite while the spins stay fixed.
+
+[s3 heading]
+Data from the Spin
+
+[s3.1 paragraph]
+The payload fills 1U of the CubeSat. A 520 nm laser diode shines through two lenses into the diamond, and a loop antenna beside it delivers the microwave and radio pulses. A 600 nm longpass filter blocks the green light, so the photodiode sees only the red light.
+
+[s3.2 left caption]   // picture caption
+Payload in section: laser below, diamond and filter in the middle, photodiode on top.
+
+[s3.2 right caption]   // picture caption
+The payload on the satellite's bottom plate.
+
+[s3.3 paragraph]
+Everything runs from one custom board. An ESP32-S3 runs the laser, and a transimpedance amplifier turns the photodiode current into a voltage.
+
+[s4 heading]
+Finding the Resonance
+
+[s4.1 paragraph]
+The first test of the whole chain is to sweep the microwave frequency and look for a dip in brightness where the microwaves flip the electron spins. The benchtop payload shows two dips, at about 2,866 and 2,874 MHz, centered near 2,870 MHz.
+
+[s4.2 caption]   // picture caption
+The frequency sweep.
+
+[s5 heading]
+Qualifying the Battery Board
+
+[s5.1 paragraph]
+Nanoracks sets acceptance tests for lithium-ion batteries, and the pack has to pass them before it can fly. We use the PyCubed open-source battery board with six LG MJ1 18650 cells, two in series and three in parallel.
+
+[s5.2 left caption]   // picture caption
+Battery board, top side.
+
+[s5.2 right caption]   // picture caption
+Underside, with the other two cells.
+
+[s5.3 paragraph]
+Above 80 Wh, Nanoracks requires a thermal-runaway propagation test or isolated enclosures. Three cells in parallel only provide 10.5 Ah at 7.27 V nominal:
+
+[s5.4 equation]   // math, written in LaTeX
+E = 3 \times 3.5\ \text{Ah} \times 7.27\ \text{V} \approx 76.3\ \text{Wh} < 80\ \text{Wh}
+
+[s5.5 paragraph]
+This keeps the pack under the limit.
+
+[s5.6 spec 1 label]
+Short circuit
+
+[s5.6 spec 1 value]
+Protection IC opened in 40 ms on a 50 mΩ short (limit 100 ms), held 3 h
+
+[s5.6 spec 2 label]
+Over-discharge
+
+[s5.6 spec 2 value]
+Protection circuit opened as required
+
+[s5.6 spec 3 label]
+Vacuum
+
+[s5.6 spec 3 value]
+0.1 psia for 6 h; mass 353 g before and after
+
+[s5.6 spec 4 label]
+Pass criteria
+
+[s5.6 spec 4 value]
+Open-circuit voltage and mass within 0.1%; capacity within 5%
+
+[s5.7 paragraph]
+A cell that vents or leaks under vacuum loses mass, and a cell damaged inside loses voltage. I ran the short-circuit and over-discharge tests and measured open-circuit voltage and mass before and after the environmental tests. This is all done on the test pack, with only the flight pack actually flying. They are from the same manufacturing lot to ensure they perform the same.
+
+[s5.8 caption]   // picture caption
+The pack in a vacuum chamber.
+
+[s5.9 paragraph]
+Orbit is cold and the satellite needs to keep the battery pack over 0 °C. Each cell carries a small Kapton heater, about 0.6 W, and three platinum RTDs bonded near the heaters. The heaters turn on at 7 °C and off at 15 °C.
+
+[s5.10 paragraph]
+The batteries passed these original tests in November 2025, but I decided to buy a fresh set and repeat every test. The cells had been unused for a year, and with a semester still left before delivery there was time to requalify. The batteries are crucial to the functionality of the satellite and I wanted to make sure they were in the best possible condition for flight.
+
+[s6 heading]
+Keeping the Satellite Off
+
+[s6.1 paragraph]
+A satellite in the deployer has to be fully off, with no power, no radio and nothing that could fire. Three plunger switches on the +Z rail are held down by the deployer to prevent the CubeSat from activating. A single failed switch can't turn it on, so it only activates once ejected. I designed it such that the flight computer waits 30 minutes before releasing the antenna and 45 minutes before transmitting.
+
+[s6.2 paragraph]
+The flight computer and battery board are PyCubed, an open-source design with a MEMS gyroscope, a radio and burn-wire drivers built in. I integrated the payload, battery and avionics with an 18-bundle harness:
+
+[s6.3 table header 1]
+Bundles
+
+[s6.3 table header 2]
+What they connect
+
+[s6.3 table row 1 col 1]
+5
+
+[s6.3 table row 1 col 2]
+Battery, deployment switches and payload power
+
+[s6.3 table row 2 col 1]
+4
+
+[s6.3 table row 2 col 2]
+Solar panels
+
+[s6.3 table row 3 col 1]
+2
+
+[s6.3 table row 3 col 2]
+Antenna release
+
+[s6.3 table row 4 col 1]
+2
+
+[s6.3 table row 4 col 2]
+Data between the payload board and the flight computer
+
+[s6.3 table row 5 col 1]
+5
+
+[s6.3 table row 5 col 2]
+Payload sensors, heaters and microwaves
+
+[s6.3 table caption]
+The harness, by bundle.
+
+[s6.4 paragraph]
+The payload board uses 1.25 mm PicoBlade connectors and the flight computer uses 2.0 mm JST PH. There was no stock cable between the two connectors, so the system needed custom cables. The structure is built in sections, each on its own plate. I cut the 1.6 mm aluminum plates on a Fablight laser cutter.
+
+[s6.5 caption]   // picture caption
+Sections stacked on one wall.
+
+[s7 heading]
+Antenna
+
+[s7.1 paragraph]
+The antenna consists of two strips of steel tape measure, folded down the sides of the satellite and tied with fishing line. The nichrome burn wire melts the line and the strips spring straight into a dipole. Each strip is a quarter wavelength:
+
+[s7.2 equation]   // math, written in LaTeX
+\ell = \frac{c}{4f} = \frac{3.00\times10^{8}\ \text{m/s}}{4 \times 433\ \text{MHz}} = 173\ \text{mm}
+
+[s7.3 paragraph]
+The strips are cut to that length to work with the assigned frequency. The antenna was another team member's work, and I helped with it.
+
+[s8 heading]
+Solar Arrays
+
+[s8.1 paragraph]
+The 48 solar cells cover four sides, with whichever faces point toward the sun sharing the charging. Each board is three parallel strings of two cells in series, so a cracked cell doesn't disable the board.
+
+[s8.2 paragraph]
+I assembled and tested the array. Each board goes together in order, with the components soldered on with paste, then the cells with a lower-temperature paste, and the last component on the back with regular solder.
+
+[s8.3 caption]   // picture caption
+One of the solar boards.
+
+[s9 heading]
+Thermal
+
+[s9.1 paragraph]
+We made a Thermal Desktop model that covers 56 combinations of sun angle, orientation, surface finish and duty cycle. Every part had a positive temperature margin in every case. The predicted extremes are:
+
+[s9.2 table header 1]
+Part
+
+[s9.2 table header 2]
+Hottest
+
+[s9.2 table header 3]
+Coldest
+
+[s9.2 table row 1 col 1]
+Radio module
+
+[s9.2 table row 1 col 2]
+50 °C
+
+[s9.2 table row 1 col 3]
+−6 °C
+
+[s9.2 table row 2 col 1]
+Photodiode
+
+[s9.2 table row 2 col 2]
+19 °C
+
+[s9.2 table row 2 col 3]
+0 °C
+
+[s9.2 table row 3 col 1]
+Solar cells
+
+[s9.2 table row 3 col 2]
+48 °C
+
+[s9.2 table row 3 col 3]
+−24 °C
+
+[s9.2 table row 4 col 1]
+Batteries
+
+[s9.2 table row 4 col 2]
+24 °C
+
+[s9.2 table row 4 col 3]
+10 °C
+
+[s9.2 table caption]
+Predicted temperature range.
+
+[s9.3 paragraph]
+The heaters use the most energy when there is the least sun, which is also when the panels produce the least. In this worst case the battery still lasts at least 20 hours. The model's two extremes:
+
+[s9.4 table header 1]
+Case
+
+[s9.4 table header 2]
+Payload on / off
+
+[s9.4 table header 3]
+Radio on / off
+
+[s9.4 table row 1 col 1]
+Hottest, constant sun
+
+[s9.4 table row 1 col 2]
+30 s / 550 s
+
+[s9.4 table row 1 col 3]
+20 s / 150 s
+
+[s9.4 table row 2 col 1]
+Coldest, longest eclipse
+
+[s9.4 table row 2 col 2]
+Stays off
+
+[s9.4 table row 2 col 3]
+20 s / 1,030 s
+
+[s9.4 table caption]
+Duty cycles at the two thermal extremes.
+
+[s11 heading]
+Remaining Work
+
+[s11.1 caption]   // picture caption
+Fit check of the frame.
+
+[s11.2 paragraph]
+As of December 2026, each system works in bench testing, the hardware is acquired and the software is written. We have received IARU frequency coordination. Some final tasks include:
+
+[s11.3 list item 1]
+Final assembly and wiring, in January.
+
+[s11.3 list item 2]
+Software tests on the assembled satellite.
+
+[s11.3 list item 3]
+Antenna range test and final trim.
+
+[s11.3 list item 4]
+Acceptance tests on the fresh flight cells.
+
+[s11.3 list item 5]
+FCC license.
+
+[s11.3 list item 6]
+Whole-satellite vibration and vacuum testing with Nanoracks in Texas, by mid-February.

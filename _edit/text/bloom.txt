@@ -6,7 +6,7 @@
 Project Bloom
 
 [dek]   // the one-sentence summary under the title
-A spring-based strength trainer for older adults that sets its own resistance, counts every rep, and opens a flower on a bedside display as the week's workouts add up.
+Adaptive strength trainer for older adults
 
 [stat 1 number]
 25 lbf

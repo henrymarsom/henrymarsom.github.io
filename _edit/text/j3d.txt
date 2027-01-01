@@ -6,7 +6,7 @@
 Project J3D: Wearable Gripper
 
 [dek]   // the one-sentence summary under the title
-A forearm-mounted base with snap-in modules (a hook, a phone holder, a cup holder, a container and a stationery holder) that click on with one push and release with two buttons.
+A modular wearable gripper
 
 [stat 1 number]
 5

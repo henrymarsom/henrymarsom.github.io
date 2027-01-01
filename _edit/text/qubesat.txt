@@ -6,7 +6,7 @@
 QubeSat
 
 [dek]   // the one-sentence summary under the title
-A 2U satellite that will test a diamond gyroscope in low Earth orbit. I'm the project manager: I lead integration, and I qualified the battery and built the solar array, harness and inhibit switches.
+Project Manager of a 2U CubeSat
 
 [stat 1 number]
 ~4%

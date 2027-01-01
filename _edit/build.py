@@ -37,7 +37,7 @@ PROJECTS = [
 
 # short lines that appear under each title on the projects page when you hover
 BLURBS = {
-    "qubesat": "Project Lead of a 2U CubeSat",
+    "qubesat": "Project Manager of a 2U CubeSat",
     "opencal": "Volumetric 3D printer made open source",
     "bloom": "Adaptive strength trainer for older adults",
     "wing-mount": "Optimized front-wing mount",

@@ -6,7 +6,7 @@
 BAY-MAX
 
 [dek]   // the one-sentence summary under the title
-An autonomous hospital robot that transports hospital supplies and frees up nurses. Our team won first place at the 2026 Autodesk x Cal Hacks CADathon.
+An autonomous hospital supply robot
 
 [stat 1 number]
 1st

@@ -6,7 +6,7 @@
 FSAE Front-Wing Mount
 
 [dek]   // the one-sentence summary under the title
-A personal project: a mount that hangs a front wing off a Formula SAE chassis. I sized it by hand, used topology optimization and FEA to cut it down through three versions, and braced it with cables for cornering.
+Optimized front-wing mount
 
 [stat 1 number]
 ~70%

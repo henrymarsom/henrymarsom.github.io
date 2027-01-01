@@ -6,7 +6,7 @@
 OpenCal
 
 [dek]   // the one-sentence summary under the title
-An open-source computed axial lithography printer. I designed the vial rotation, cut the vial's runout from about 200 µm to about 20 µm, and redesigned the post-processing centrifuge.
+Volumetric 3D printer made open source
 
 [stat 1 number]
 20 µm
